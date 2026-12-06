@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вебквест — Туристичний сайт</title>
+<style>
+:root{--ink:#202735;--muted:#657184;--bg:#f3f6fb;--card:#fff;--accent:#ef705f;--blue:#3568b8;--green:#21845b;--red:#c44747;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,sans-serif}
+header{background:#202735;color:white;padding:24px 18px}header .wrap,main{max-width:980px;margin:auto}
+.kicker{color:#ffb5a9;font-weight:bold;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+h1{margin:5px 0;font-size:clamp(25px,4vw,38px)}header p{margin:6px 0 0;color:#d5deea}
+main{padding:24px 16px 60px}.panel,.question,.result{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 24px #24334b0a;margin-bottom:18px}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.stat{background:#f7f9fc;border-radius:12px;padding:13px}.stat b{display:block;font-size:19px}
+label{display:block;font-weight:bold;margin:12px 0 5px}input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit}
+button{border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:bold;cursor:pointer;transition:.15s}
+button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--accent);color:white}.secondary{background:#eaf0fa;color:#244a83}.choice{display:block;width:100%;text-align:left;background:#f7f9fc;border:1px solid var(--line);margin:9px 0;padding:13px 15px;font-weight:normal}.choice:hover:not(:disabled){border-color:var(--blue);background:#eff5ff}
+.choice code{font-size:14px}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:14px}
+.progress{height:9px;background:#e8edf4;border-radius:99px;overflow:hidden;margin:12px 0 18px}.bar{height:100%;background:var(--accent);width:0%;transition:width .25s}
+.tag{display:inline-block;background:#fff0ed;color:#a74438;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:bold}
+h2{margin:7px 0 12px;font-size:23px}.prompt{font-size:18px;font-weight:bold;margin:16px 0}
+.codebox{background:#17202e;color:#e5edf8;padding:14px;border-radius:12px;overflow:auto;font:14px/1.6 ui-monospace,monospace;white-space:pre-wrap}
+.feedback{padding:12px 14px;border-radius:10px;margin-top:14px;display:none}.feedback.good{display:block;background:#eaf7f0;color:#176443}.feedback.bad{display:block;background:#fff0ef;color:#963b3b}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}.hint{font-size:14px;color:var(--muted)}
+.hidden{display:none!important}.result{text-align:center}.score{font-size:56px;font-weight:bold;color:var(--green);line-height:1.2}.review{text-align:left;margin-top:20px}.review li{margin:8px 0}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:18px}
+@media(max-width:620px){.intro-grid{grid-template-columns:1fr}.panel,.question,.result{padding:17px}.topline{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="kicker">Інформатика · Практичний квест</div>
+<h1>Створи туристичний сайт</h1>
+<p>Ти — веброзробник. Виконай 12 завдань і доведи, що можеш зібрати сайт без переписування всього коду.</p>
+</div></header>
+<main>
+<section class="panel" id="start">
+<h2>Перед стартом</h2>
+<p>Обирай правильний фрагмент коду або рішення. У кожному завданні є <b>2 спроби</b>. За правильну відповідь з першої спроби — 1 бал, з другої — 0,5 бала.</p>
+<div class="intro-grid">
+<div class="stat"><span class="hint">Завдань</span><b>12</b></div>
+<div class="stat"><span class="hint">Максимум</span><b>12 балів</b></div>
+<div class="stat"><span class="hint">Тема</span><b>HTML + CSS</b></div>
+<div class="stat"><span class="hint">Результат</span><b>12-бальна шкала</b></div>
+</div>
+<label for="student">Ім’я та прізвище</label>
+<input id="student" maxlength="70" placeholder="Наприклад: Іван Петренко">
+<div class="actions"><span class="hint">Результат з’явиться після останнього завдання.</span><button class="primary" id="begin">Розпочати квест →</button></div>
+</section>
+<section class="question hidden" id="quiz">
+<div class="topline"><span id="step">Завдання 1 із 12</span><span id="points">Набрано: 0 / 12</span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<span class="tag" id="category">HTML</span>
+<h2 id="title">Заголовок</h2>
+<div class="prompt" id="prompt"></div>
+<div id="code" class="codebox hidden"></div>
+<div id="answers"></div>
+<div class="feedback" id="feedback" role="status"></div>
+<div class="actions"><span class="hint" id="attempts">Спроба 1 із 2</span><button class="primary" id="next" disabled>Наступне завдання →</button></div>
+</section>
+<section class="result hidden" id="result">
+<div class="tag">Квест завершено</div>
+<h2 id="resultName">Результат учня</h2>
+<div class="score" id="score">0 / 12</div>
+<p id="grade"></p>
+<p class="hint" id="details"></p>
+<button class="primary" id="copy">Скопіювати результат</button>
+<button class="secondary" id="again">Пройти ще раз</button>
+<div class="review"><h3>Розбір відповідей</h3><ol id="review"></ol></div>
+</section>
+</main>
+<footer>Навчальний вебквест · Проєкт «Подорожі»</footer>
+<script>
+const tasks = [
+{cat:"Структура проєкту",title:"Файлова організація",q:"Яка структура папок і файлів відповідає вимогам проєкту?",opts:["Travels / img, index.html, destinations.html, contact.html, style.css","Travels / images.html, main.css, start.js","index.html / Travels / style / destinations / contact"],a:0,why:"У папці Travels мають бути папка img, три HTML-сторінки та спільний файл style.css."},
+{cat:"HTML",title:"Початок HTML-документа",q:"Який набір тегів утворює базову структуру HTML-сторінки?",opts:["<html><head>…</head><body>…</body></html>","<body><style><footer>…","<page><header><main>…</page>"],a:0,why:"Документ містить кореневий тег html, службову частину head і видиму частину body."},
+{cat:"HTML · Навігація",title:"Меню сайту",q:"Обери правильне посилання на сторінку напрямків.",opts:['<a href="destinations.html">Напрямки</a>','<a src="destinations.html">Напрямки</a>','<link>Напрямки</link>'],a:0,why:"Для переходу між сторінками використовують тег a з атрибутом href."},
+{cat:"HTML · Структура",title:"Секції головної сторінки",q:"Які чотири блоки передбачені для головної сторінки?",opts:["header, hero, intro, footer","nav, article, aside, form","html, head, title, script"],a:0,why:"Головна сторінка складається з блоків header, hero, intro та footer."},
+{cat:"HTML · Контент",title:"Картка переваг",q:"Який елемент доречно використати для трьох пунктів списку в картці?",opts:['<ul><li>Екзотичні острови</li><li>Історичні міста</li></ul>','<p><li>Екзотичні острови</li></p>','<img>Екзотичні острови</img>'],a:0,why:"Список створюють за допомогою ul або ol, а кожен пункт — тегом li."},
+{cat:"CSS",title:"Підключення стилів",q:"Як під’єднати файл style.css до HTML-документа?",opts:['<link rel="stylesheet" href="style.css">','<script src="style.css"></script>','<css href="style.css">'],a:0,why:'Таблицю стилів підключають у head тегом link із rel="stylesheet".'},
+{cat:"CSS · Селектори",title:"Оформлення класу",q:"Як правильно звернутися в CSS до елемента з класом hero?",opts:[".hero { color: white; }","#hero { color: white; }","hero() { color: white; }"],a:0,why:"Клас у CSS позначається крапкою. Символ # використовують для ідентифікатора id."},
+{cat:"CSS · Макет",title:"Розташування елементів",q:"Яка властивість розміщує дочірні елементи контейнера в рядок за допомогою Flexbox?",opts:["display: flex;","font-style: row;","text-align: flex;"],a:0,why:"display: flex вмикає Flexbox. Напрямок можна змінити через flex-direction."},
+{cat:"HTML · Напрямки",title:"Картка туристичного місця",q:"Які дані має містити кожна картка на сторінці destinations.html?",opts:["Зображення, назву місця та короткий опис","Лише назву файлу та CSS-код","Ім’я користувача, пароль і дату народження"],a:0,why:"Картка destination складається із зображення destination-img, заголовка destination-title та абзацу destination-text."},
+{cat:"CSS · Зображення",title:"Адаптивна ширина",q:"Яке значення ширини змусить зображення займати всю ширину своєї картки?",opts:["width: 100%;","width: 30px;","width: auto 100;"],a:0,why:"width: 100% розтягує зображення на всю доступну ширину батьківського контейнера."},
+{cat:"HTML · Форма",title:"Форма зворотного зв’язку",q:"Який елемент призначений для введення багаторядкового повідомлення?",opts:["<textarea></textarea>","<h2></h2>","<img>"],a:0,why:"textarea призначений для введення багаторядкового тексту. Для імені та пошти використовують input."},
+{cat:"Тестування та публікація",title:"Фінальний етап",q:"Що потрібно зробити після створення та стилізації сайту згідно з проєктом?",opts:["Перевірити сайт у браузерах, виправити помилки та розмістити його на GitHub","Видалити CSS і перейменувати всі сторінки","Надіслати лише скриншот коду, не перевіряючи сайт"],a:0,why:"Проєкт завершується тестуванням у браузерах, виправленням помилок і публікацією файлів на GitHub із передаванням URL учителеві."}
+];
+let index=0,attempt=0,score=0,locked=false,log=[],studentName="";
+const $=id=>document.getElementById(id);
+$("begin").onclick=()=>{
+ studentName=$("student").value.trim();
+ if(!studentName){$("student").focus();alert("Спочатку введи ім’я та прізвище.");return}
+ $("start").classList.add("hidden");$("quiz").classList.remove("hidden");render();
+};
+function render(){
+ const t=tasks[index];attempt=0;locked=false;
+ $("step").textContent=`Завдання ${index+1} із ${tasks.length}`;
+ $("points").textContent=`Набрано: ${score.toFixed(1)} / 12`;
+ $("bar").style.width=`${index/tasks.length*100}%`;
+ $("category").textContent=t.cat;$("title").textContent=t.title;$("prompt").textContent=t.q;
+ $("code").classList.add("hidden");$("code").textContent="";
+ $("answers").innerHTML="";$("feedback").className="feedback";$("feedback").textContent="";
+ $("attempts").textContent="Спроба 1 із 2";$("next").disabled=true;
+ t.opts.forEach((v,i)=>{const b=document.createElement("button");b.className="choice";b.textContent=v;b.onclick=()=>choose(i,b);$("answers").appendChild(b)});
+}
+function choose(choice,btn){
+ if(locked)return;
+ const t=tasks[index];
+ if(choice===t.a){
+  const earned=attempt===0?1:0.5;score+=earned;locked=true;
+  $("feedback").className="feedback good";
+  $("feedback").textContent=`Правильно! ${earned===1?"+1 бал.":"+0,5 бала."} ${t.why}`;
+  [...$("answers").children].forEach(b=>b.disabled=true);
+  $("next").disabled=false;$("attempts").textContent="Відповідь зараховано";
+  $("points").textContent=`Набрано: ${score.toFixed(1)} / 12`;
+  log.push({ok:true,earned,answer:t.opts[t.a]});
+ }else{
+  btn.disabled=true;attempt++;
+  if(attempt===1){
+   $("feedback").className="feedback bad";$("feedback").textContent="Не зовсім! Спробуй ще раз. У тебе залишилася одна спроба.";
+   $("attempts").textContent="Спроба 2 із 2";
+  }else{
+   locked=true;$("feedback").className="feedback bad";
+   $("feedback").textContent=`На жаль, дві спроби використано. Правильна відповідь: ${t.opts[t.a]}. ${t.why}`;
+   [...$("answers").children].forEach(b=>b.disabled=true);
+   $("next").disabled=false;$("attempts").textContent="Завдання завершено";
+   log.push({ok:false,earned:0,answer:t.opts[t.a]});
+  }
+ }
+}
+$("next").onclick=()=>{index++;if(index<tasks.length)render();else finish()};
+function finish(){
+ $("quiz").classList.add("hidden");$("result").classList.remove("hidden");
+ const rounded=Math.round(score);
+ $("resultName").textContent=studentName;
+ $("score").textContent=`${score.toFixed(1)} / 12`;
+ let g=rounded>=10?"Відмінний результат!":rounded>=7?"Гарна робота!":rounded>=4?"Є основа, але варто повторити матеріал.":"Потрібно ще попрацювати з HTML та CSS.";
+ $("grade").textContent=`Оцінка за 12-бальною шкалою: ${rounded}. ${g}`;
+ $("details").textContent=`Правильних відповідей: ${log.filter(x=>x.ok).length} із 12. Зароблено балів: ${score.toFixed(1)}.`;
+ $("bar").style.width="100%";$("review").innerHTML="";
+ tasks.forEach((t,i)=>{const li=document.createElement("li");li.textContent=`${i+1}. ${t.title} — ${log[i].ok?"зараховано":"не зараховано"} (${log[i].earned} б.)`; $("review").appendChild(li)});
+}
+$("copy").onclick=()=>{
+ const rounded=Math.round(score);
+ const txt=`Вебквест «Створи туристичний сайт»\nУчень: ${studentName}\nРезультат: ${score.toFixed(1)} / 12\nОцінка: ${rounded} / 12`;
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>$("copy").textContent="Скопійовано!").catch(()=>fallbackCopy(txt))}
+ else fallbackCopy(txt);
+};
+function fallbackCopy(txt){const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();$("copy").textContent="Скопійовано!";}
+$("again").onclick=()=>location.reload();
+</script>
+</body>
+</html>
