@@ -85,7 +85,7 @@ const tasks = [
 {cat:"HTML · Форма",title:"Форма зворотного зв’язку",q:"Який елемент призначений для введення багаторядкового повідомлення?",opts:["<img>","<h2></h2>","<textarea></textarea>"],a:2,why:"textarea призначений для введення багаторядкового тексту. Для імені та пошти використовують input."},
 {cat:"Тестування та публікація",title:"Фінальний етап",q:"Що потрібно зробити після створення та стилізації сайту згідно з проєктом?",opts:["Видалити CSS і перейменувати всі сторінки","Перевірити сайт у браузерах, виправити помилки та розмістити його на GitHub","Надіслати лише скриншот коду, не перевіряючи сайт"],a:1,why:"Проєкт завершується тестуванням у браузерах, виправленням помилок і публікацією файлів на GitHub із передаванням URL учителеві."}
 ];
-let index=0,attempt=0,score=0,locked=false,log=[],studentName="";
+let index=0,attempt=0,score=0,locked=false,log=[],studentName="",currentOptions=[];
 const $=id=>document.getElementById(id);
 $("begin").onclick=()=>{
  studentName=$("student").value.trim();
@@ -101,7 +101,9 @@ function render(){
  $("code").classList.add("hidden");$("code").textContent="";
  $("answers").innerHTML="";$("feedback").className="feedback";$("feedback").textContent="";
  $("attempts").textContent="Спроба 1 із 2";$("next").disabled=true;
- t.opts.forEach((v,i)=>{const b=document.createElement("button");b.className="choice";b.textContent=v;b.onclick=()=>choose(i,b);$("answers").appendChild(b)});
+ currentOptions=t.opts.map((text,originalIndex)=>({text,originalIndex}));
+ for(let i=currentOptions.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[currentOptions[i],currentOptions[j]]=[currentOptions[j],currentOptions[i]];}
+ currentOptions.forEach((option,i)=>{const b=document.createElement("button");b.className="choice";b.textContent=option.text;b.onclick=()=>choose(option.originalIndex,b);$("answers").appendChild(b)});
 }
 function choose(choice,btn){
  if(locked)return;
