@@ -138,7 +138,7 @@ function finish(){
  $("grade").textContent=`Оцінка за 12-бальною шкалою: ${rounded}. ${g}`;
  $("details").textContent=`Правильних відповідей: ${log.filter(x=>x.ok).length} із 12. Зароблено балів: ${score.toFixed(1)}.`;
  $("bar").style.width="100%";$("review").innerHTML="";
- tasks.forEach((t,i)=>{const li=document.createElement("li");li.textContent=`${i+1}. ${t.title} — ${log[i].ok?"зараховано":"не зараховано"} (${log[i].earned} б.)`; $("review").appendChild(li)});
+ tasks.forEach((t,i)=>{const li=document.createElement("li");li.textContent=(i+1)+". "+t.title+" — "+(log[i].ok?"зараховано":"не зараховано")+" ("+log[i].earned+" б.)";$("review").appendChild(li);});
 }
 $("copy").onclick=()=>{
  const rounded=Math.round(score);
